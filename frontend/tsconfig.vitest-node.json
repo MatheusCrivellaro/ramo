@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.vitest-node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client", "node"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode — mesmas regras de resolução de tsconfig.app.json, para
+       que imports relativos como '../utils/contrast' resolvam igual. */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  /* Escopo isolado: só testes que leem arquivos do disco (ex.: auditoria de
+     CSS em themes.contrast.test.ts) precisam de tipos do Node (node:fs,
+     node:url). O app em si (tsconfig.app.json) não ganha esses globais —
+     eles não existem em runtime de navegador. */
+  "include": ["src/styles/themes.contrast.test.ts"]
+}

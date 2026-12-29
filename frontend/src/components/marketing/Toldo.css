@@ -1,0 +1,33 @@
+.toldo {
+  --listra: clamp(40px, 5.4vw, 84px);
+  --bico: calc(var(--listra) / 2);
+  position: relative;
+  height: calc(var(--listra) * 1.35);
+  overflow: hidden;
+}
+
+.toldo__gomos {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  display: flex;
+  transform: translateX(-50%);
+}
+
+.toldo__gomos span {
+  flex: 0 0 var(--listra);
+  background-color: var(--toldo-a);
+  background-image: linear-gradient(transparent calc(100% - var(--bico) - 12px), rgb(20 26 58 / 0.16) 0 calc(100% - var(--bico)), transparent 0);
+  border-radius: 0 0 var(--bico) var(--bico);
+  transform-origin: 50% 0;
+}
+
+.toldo__gomos span:nth-child(even) { background-color: var(--toldo-b); }
+
+.toldo__gomos.is-vivo span {
+  animation: toldo-desce 620ms cubic-bezier(0.3, 1.35, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 16ms);
+}
+
+@keyframes toldo-desce {
+  from { transform: scaleY(0.18); }
+}

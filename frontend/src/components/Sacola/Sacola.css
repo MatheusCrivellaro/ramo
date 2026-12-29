@@ -1,0 +1,121 @@
+.pedir {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--raio-toque, 12px);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font: 600 0.9375rem/1 var(--font-body);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+}
+
+.pedir:hover { filter: brightness(1.08); }
+.pedir:active { transform: scale(0.95); }
+.pedir--curto { width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+
+.contador {
+  flex-shrink: 0;
+  display: inline-grid;
+  grid-template-columns: 40px 22px 40px;
+  align-items: center;
+  height: 44px;
+  border-radius: var(--raio-toque, 12px);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  text-align: center;
+  animation: contador-abre 220ms var(--ease-out);
+}
+
+.contador--curto { grid-template-columns: 34px 18px 34px; height: 40px; border-radius: 999px; }
+.contador b { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.contador button { display: grid; place-items: center; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.contador button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+
+@keyframes contador-abre {
+  from { clip-path: inset(0 0 0 60% round 12px); }
+}
+
+/* Cores fixas: a barra precisa se destacar em qualquer tema, e o par passa em AA. */
+.sacola {
+  position: sticky;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 20;
+  width: min(100% - 24px, 456px);
+  margin: 0 auto 12px;
+  border-radius: 20px;
+  background: #11162f;
+  color: #ffffff;
+  font-family: var(--font-body);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), 0 18px 40px -12px rgb(8 11 28 / 0.55);
+  animation: sacola-sobe 320ms var(--ease-out);
+}
+
+@keyframes sacola-sobe {
+  from { transform: translateY(70%); opacity: 0; }
+}
+
+.sacola__barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 10px; }
+
+.sacola__resumo {
+  display: grid;
+  gap: 1px;
+  min-height: 48px;
+  align-content: center;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sacola__resumo b { font-size: 1.125rem; line-height: 1.15; }
+.sacola__resumo span { font-size: 0.875rem; color: #d5d9f3; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+.sacola__enviar {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #11162f;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sacola :focus-visible { outline-color: #ffffff; }
+
+.sacola__lista { max-height: min(52vh, 420px); overflow-y: auto; padding: 18px 18px 6px; }
+.sacola__lista ul { display: grid; gap: 14px; margin: 0 0 16px; padding: 0; list-style: none; }
+.sacola__lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; line-height: 1.25; }
+.sacola__lista li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.sacola__lista .contador { flex-shrink: 0; }
+.sacola__aviso { margin: 0; padding: 10px 18px 2px; font-size: 0.9375rem; }
+.sacola__lista small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 400; color: #d5d9f3; }
+.sacola__lista .contador { background: rgb(255 255 255 / 0.14); color: #ffffff; }
+.sacola__lista label { display: grid; gap: 6px; font-size: 0.9375rem; font-weight: 600; }
+
+.sacola__lista textarea {
+  padding: 10px 12px;
+  border: 1.5px solid rgb(255 255 255 / 0.45);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.sacola__lista textarea::placeholder { color: #aeb4da; }
+.sacola__lista p { margin: 10px 0 4px; font-size: 0.875rem; color: #d5d9f3; }
+
+.sacola__lista:focus { outline: none; }
+/* O que recebe o foco não para atrás da barra. No painel a barra fica dentro da prévia. */
+html:has(.sacola):not(:has(.phone-frame)) { scroll-padding-bottom: 120px; }

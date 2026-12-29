@@ -1,0 +1,74 @@
+.phone-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.phone-frame__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.phone-frame__dica { display: block; font-size: 0.9375rem; color: var(--adm-text-muted); }
+.phone-frame__voltar { display: none; }
+
+.phone-frame__device {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 340 / 700;
+  border-radius: 36px;
+  padding: 9px;
+  background: #141a3a;
+}
+
+.phone-frame__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  scrollbar-width: none;
+}
+
+/* Dentro do quadro, a página pública ocupa a altura do "vidro", não a
+   viewport inteira do painel. */
+.phone-frame__screen .ramo-page {
+  min-height: 100%;
+  height: auto;
+}
+
+/* As camadas de fundo da página pública (imagem, aurora, véu do Tema Vivo,
+   reforço do degradê próprio) usam position: fixed — que aqui dentro ancoraria
+   no viewport do painel, pintando o painel inteiro. No quadro elas passam a
+   acompanhar a própria página (.ramo-page é o containing block relativo). */
+.phone-frame__screen .ramo-bg-media,
+.phone-frame__screen .ramo-bg-veil,
+.phone-frame__screen .bg-degrade-custom::before {
+  position: absolute;
+}
+
+@media (min-width: 900px) {
+  .phone-frame__device {
+    max-width: 360px;
+  }
+}
+
+/* Contorno no que dá para tocar: a mesma lista de destino.ts. */
+.phone-frame__screen { cursor: pointer; }
+
+@media (hover: hover) {
+  .phone-frame__screen :is([data-item], .pause-banner, .open-now-badge, .pix-card, .google-badge, .contact-capture, .social-icons, .balcao-botao, .profile-header):hover {
+    outline: 2.5px solid #2340e0;
+    outline-offset: 3px;
+    border-radius: 10px;
+    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.75);
+  }
+}

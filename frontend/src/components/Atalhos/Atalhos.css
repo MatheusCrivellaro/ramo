@@ -1,0 +1,29 @@
+.atalhos {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1.5px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-bg);
+}
+
+.atalhos button {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--color-text);
+  font: 600 0.9375rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.atalhos button:hover { background: var(--color-bg-elevated); color: var(--card-text, var(--color-text)); }
+.atalhos button:focus-visible { outline-offset: -3px; }
+.link-group { scroll-margin-top: 76px; }

@@ -1,0 +1,7 @@
+-r requirements.txt
+httpx==0.29.0
+pixeltable-pgserver==0.7.2  # PostgreSQL embarcado: os testes não precisam de Docker
+psutil==7.2.2
+pytest==9.2.0
+pytest-asyncio==1.5.0
+ruff==0.17.8

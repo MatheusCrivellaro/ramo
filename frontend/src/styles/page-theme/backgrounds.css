@@ -1,0 +1,190 @@
+/*
+ * Ramo — Fundos da página pública.
+ * Classes bg-* aplicadas no .ramo-page pelo themeClassName(); os valores
+ * livres (cores, degradês, imagem, véu) chegam por custom properties inline
+ * montadas em themeStyle(). Sem fundo escolhido, vale o preset (themes.css).
+ */
+
+.bg-solido {
+  background-color: var(--color-bg);
+}
+
+.bg-degrade {
+  background-color: var(--color-bg);
+  /* O véu de legibilidade vai por cima do degradê; é transparente quando não precisa (theme.ts). */
+  background-image: linear-gradient(var(--page-reforco, transparent) 0 0), var(--page-bg-image);
+}
+
+.bg-degrade-custom {
+  background-color: var(--color-bg);
+  background-image: var(--page-bg-image);
+}
+
+/* Reforço de legibilidade do degradê custom (véu fixo, decidido em themeStyle). */
+.bg-degrade-custom::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--page-reforco, transparent);
+}
+
+/* ——— Texturas (tinta = --page-tinta, calculada legível sobre --color-bg) ——— */
+
+.bg-textura {
+  background-color: var(--color-bg);
+}
+
+.bg-estilo-pontinhos {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--page-tinta) 22%, transparent) 1.3px,
+    transparent 1.3px
+  );
+  background-size: 14px 14px;
+}
+
+.bg-estilo-grade {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--page-tinta) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--page-tinta) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-estilo-listras {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 12px,
+    var(--page-listra) 12px 24px
+  );
+}
+
+.bg-estilo-ondas {
+  background-image: radial-gradient(
+    circle at 50% 130%,
+    transparent 58%,
+    color-mix(in srgb, var(--page-tinta) 7%, transparent) 58% 62%,
+    transparent 62% 72%,
+    color-mix(in srgb, var(--page-tinta) 7%, transparent) 72% 76%,
+    transparent 76%
+  );
+  background-size: 90px 60px;
+}
+
+.bg-estilo-xadrez {
+  background-image: conic-gradient(
+    color-mix(in srgb, var(--page-tinta) 9%, transparent) 25%,
+    transparent 0 50%,
+    color-mix(in srgb, var(--page-tinta) 9%, transparent) 0 75%,
+    transparent 0
+  );
+  background-size: 48px 48px;
+}
+
+.bg-estilo-azulejo,
+.bg-estilo-ladrilho,
+.bg-estilo-papel,
+.bg-botanico {
+  background-color: var(--color-bg);
+  background-image: var(--page-bg-image);
+}
+
+/* ——— Fundos com camada própria (imagem e aurora) ——— */
+
+.ramo-bg-media {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-imagem {
+  background-color: var(--color-bg);
+}
+
+.bg-imagem .ramo-bg-media {
+  background: var(--page-bg-media, none) center / cover no-repeat;
+}
+
+.bg-imagem .ramo-bg-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(10 14 12 / var(--page-veu, 0.5));
+}
+
+.bg-animado {
+  background-color: var(--color-bg);
+}
+
+.bg-estilo-aurora .ramo-bg-media::before,
+.bg-estilo-aurora .ramo-bg-media::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  filter: blur(28px);
+}
+
+.bg-estilo-aurora .ramo-bg-media::before {
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in srgb, var(--color-accent) 55%, transparent),
+    transparent 60%
+  );
+  animation: ramo-aurora-1 9s ease-in-out infinite;
+}
+
+.bg-estilo-aurora .ramo-bg-media::after {
+  background: radial-gradient(
+    circle at 65% 60%,
+    color-mix(in srgb, var(--color-secondary) 50%, transparent),
+    transparent 60%
+  );
+  animation: ramo-aurora-2 11s ease-in-out infinite;
+}
+
+@keyframes ramo-aurora-1 {
+  0%,
+  100% {
+    transform: translate(-18%, -12%) scale(1);
+  }
+  50% {
+    transform: translate(6%, 10%) scale(1.25);
+  }
+}
+
+@keyframes ramo-aurora-2 {
+  0%,
+  100% {
+    transform: translate(20%, 16%) scale(1.1);
+  }
+  50% {
+    transform: translate(-8%, -6%) scale(0.9);
+  }
+}
+
+.bg-estilo-respira {
+  background-image: var(--page-bg-image);
+  background-size: 260% 260%;
+  animation: ramo-respira 12s ease-in-out infinite;
+}
+
+@keyframes ramo-respira {
+  0%,
+  100% {
+    background-position: 0% 30%;
+  }
+  50% {
+    background-position: 100% 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-estilo-respira,
+  .bg-estilo-aurora .ramo-bg-media::before,
+  .bg-estilo-aurora .ramo-bg-media::after {
+    animation: none;
+  }
+}

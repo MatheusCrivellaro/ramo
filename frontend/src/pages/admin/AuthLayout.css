@@ -1,0 +1,102 @@
+.auth {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--rm-white);
+  color: var(--rm-ink);
+  --rm-letra: 'Figtree Variable', system-ui, sans-serif;
+  font-family: var(--rm-letra);
+}
+
+.auth__lado { display: flex; flex-direction: column; padding: 28px clamp(20px, 5vw, 64px) 48px; }
+.auth__logo { display: inline-block; text-decoration: none; }
+.auth__miolo { width: 100%; max-width: 420px; margin: auto; padding-top: 32px; }
+
+.auth h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.auth__sub { margin: 10px 0 0; color: var(--rm-muted); font-size: 1.0625rem; }
+
+.auth__cena { position: sticky; top: 16px; display: grid; place-items: center; height: calc(100svh - 32px); margin: 16px 16px 16px 0; overflow: hidden; border-radius: 32px; isolation: isolate; }
+.auth__cena > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-height: 760px) {
+  .auth__cena .fone { --escala: 0.6; }
+}
+
+@media (max-width: 860px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth__cena { display: none; }
+  .auth__miolo { margin-top: 0; }
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; }
+.auth-form__field { display: flex; flex-direction: column; gap: 6px; }
+.auth-form__label { font-weight: 700; }
+
+.auth-form__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid #8a90b5;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--rm-ink);
+  font: inherit;
+}
+
+.auth-form__input:focus-visible { outline: 3px solid var(--rm-blue); outline-offset: 1px; border-radius: 12px; }
+.auth-form__input[aria-invalid='true'] { border-color: #c22a12; }
+.auth-form__caixa { display: flex; position: relative; }
+.auth-form__prefixo { display: grid; align-items: center; padding: 0 2px 0 16px; border: 1.5px solid #8a90b5; border-right: 0; border-radius: 12px 0 0 12px; color: var(--rm-muted); }
+.auth-form__prefixo + .auth-form__input { min-width: 0; padding-left: 0; border-left: 0; border-radius: 0 12px 12px 0; }
+.auth-form__caixa:has(.auth-form__prefixo + :focus-visible) { outline: 3px solid var(--rm-blue); outline-offset: 1px; border-radius: 12px; }
+.auth-form__prefixo + .auth-form__input:focus-visible { outline: none; }
+.auth-form__caixa:has([aria-invalid='true']) .auth-form__prefixo { border-color: #c22a12; }
+.auth-form__caixa:has(.auth-form__ver) .auth-form__input { padding-right: 92px; }
+.auth-form__ver { position: absolute; inset: 0 4px 0 auto; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--rm-blue); font: inherit; font-size: 0.9375rem; font-weight: 650; cursor: pointer; }
+.auth-form__hint { margin: 0; color: var(--rm-muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.auth-form__error { margin: 0; color: #b0230d; font-size: 0.9375rem; font-weight: 600; }
+
+.auth-form__submit {
+  min-height: 56px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(#3a55f0, #2039cf);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-form__submit:hover { background: var(--rm-blue-deep); }
+.auth-form__submit:disabled { opacity: 0.6; cursor: default; }
+
+.auth-form__banner { margin: 20px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--rm-mint); font-weight: 600; }
+.auth__pe { margin: 24px 0 0; color: var(--rm-muted); }
+.auth__pe a, .auth-form__hint a { color: var(--rm-blue); font-weight: 600; text-underline-offset: 3px; }
+
+.auth__ramos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.auth__ramos legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+
+.auth__ramos button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--rm-haze);
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth__ramos button[aria-pressed='true'] { background: var(--rm-ink); color: #ffffff; }
+
+.auth__pe a, .auth-form__hint > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }

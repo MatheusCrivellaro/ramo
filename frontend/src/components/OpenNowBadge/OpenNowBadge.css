@@ -1,0 +1,33 @@
+/* A plaquinha da porta: verde quando aberto, neutra quando fechado. */
+.open-now-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: center;
+  margin-top: calc(var(--space-2) * -1);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.open-now-badge.is-open {
+  color: #ffffff;
+  background: #0b7a47;
+  border-color: #0b7a47;
+}
+
+.open-now-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.open-now-badge.is-open .open-now-badge__dot {
+  background: #a9f5c9;
+  border-color: #a9f5c9;
+}

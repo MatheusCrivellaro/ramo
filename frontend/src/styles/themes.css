@@ -1,0 +1,177 @@
+/*
+ * Ramo — Motor de temas
+ * Cada preset remapeia os tokens semânticos de tokens.css. A cor de acento
+ * pode ser sobrescrita individualmente (ver ThemeProvider, que aplica
+ * --color-accent inline quando o dono escolhe uma cor livre).
+ */
+
+/*
+ * --color-text-muted a 62% reprovava AA (~3,9:1) nos temas claros, e o véu do Tema
+ * Vivo ainda comia um fio de contraste. A 74% as 16 combinações passam de 4,5:1.
+ * Aferido por themes.contrast.test.ts — não baixe este número sem rodar o teste.
+ */
+.theme-mata {
+  --color-bg: var(--ramo-nevoa);
+  --color-bg-elevated: #ffffff;
+  --color-text: var(--ramo-mata);
+  --color-text-muted: color-mix(in srgb, var(--ramo-mata) 74%, transparent);
+  --color-accent: var(--ramo-ipe);
+  --color-accent-contrast: #fffdfb;
+  --color-secondary: var(--ramo-samambaia);
+  --color-border: color-mix(in srgb, var(--ramo-samambaia) 35%, transparent);
+  color-scheme: light;
+}
+
+.theme-noite {
+  --color-bg: var(--ramo-noite);
+  --color-bg-elevated: color-mix(in srgb, var(--ramo-noite) 82%, white 6%);
+  --color-text: #e7eee6;
+  --color-text-muted: color-mix(in srgb, #e7eee6 74%, transparent);
+  --color-accent: #e46e93;
+  --color-accent-contrast: #1f1116;
+  --color-secondary: #6e8a77;
+  --color-border: color-mix(in srgb, #6e8a77 35%, transparent);
+  color-scheme: dark;
+}
+
+.theme-areia {
+  --color-bg: #f5f1e8;
+  --color-bg-elevated: #fffdf8;
+  --color-text: #332e26;
+  --color-text-muted: color-mix(in srgb, #332e26 74%, transparent);
+  --color-accent: #c4502f;
+  --color-accent-contrast: #fff8f2;
+  --color-secondary: var(--ramo-samambaia);
+  --color-border: color-mix(in srgb, #332e26 18%, transparent);
+  color-scheme: light;
+}
+
+.theme-ipe {
+  --color-bg: #fbf0f4;
+  --color-bg-elevated: #ffffff;
+  --color-text: #3a2230;
+  --color-text-muted: color-mix(in srgb, #3a2230 74%, transparent);
+  --color-accent: #a93a63;
+  --color-accent-contrast: #fff3f7;
+  --color-secondary: var(--ramo-samambaia);
+  --color-border: color-mix(in srgb, #a93a63 22%, transparent);
+  color-scheme: light;
+}
+
+.theme-vitrine {
+  --color-bg: #ffffff;
+  --color-bg-elevated: #f3f4fd;
+  --color-text: #141a3a;
+  --color-text-muted: color-mix(in srgb, #141a3a 76%, transparent);
+  --color-accent: #2340e0;
+  --color-accent-contrast: #ffffff;
+  --color-secondary: #4a5078;
+  --color-border: color-mix(in srgb, #141a3a 16%, transparent);
+  color-scheme: light;
+}
+
+.theme-lousa {
+  --color-bg: #20322d;
+  --color-bg-elevated: #2b413b;
+  --color-text: #f6f3e8;
+  --color-text-muted: color-mix(in srgb, #f6f3e8 80%, transparent);
+  --color-accent: #ffd166;
+  --color-accent-contrast: #20322d;
+  --color-secondary: #a9c3b9;
+  --color-border: color-mix(in srgb, #f6f3e8 30%, transparent);
+  color-scheme: dark;
+}
+
+.theme-bala {
+  --color-bg: #ffe1ea;
+  --color-bg-elevated: #ffffff;
+  --color-text: #4a1231;
+  --color-text-muted: color-mix(in srgb, #4a1231 80%, transparent);
+  --color-accent: #c2185b;
+  --color-accent-contrast: #ffffff;
+  --color-secondary: #8a3a63;
+  --color-border: color-mix(in srgb, #4a1231 18%, transparent);
+  color-scheme: light;
+}
+
+/* Forma do botão */
+.shape-arredondado {
+  --radius-link: 14px;
+}
+
+.shape-folha {
+  --radius-link: 18px 4px 18px 4px;
+}
+
+.shape-reto {
+  --radius-link: 4px;
+  --raio-toque: 4px;
+}
+
+.shape-pilula {
+  --radius-link: 999px;
+  --raio-toque: 999px;
+}
+
+/* Par tipográfico */
+.font-popular {
+  --font-display: 'Gabarito', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+}
+
+.font-organico {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+}
+
+.font-classico {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+.font-moderno {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+}
+
+/*
+ * Tema Vivo — deslocamento MUITO sutil de clima conforme a hora local do
+ * visitante. Nunca mais que ~4% de matiz/luminosidade. Aplicado via um véu
+ * (::before) sobre o fundo da página, nunca sobre o texto ou os cartões.
+ */
+.ramo-page[data-living='madrugada'] .ramo-bg-veil {
+  background: color-mix(in srgb, #17233a 10%, transparent);
+}
+
+.ramo-page[data-living='manha'] .ramo-bg-veil {
+  background: color-mix(in srgb, #fffef6 12%, transparent);
+}
+
+.ramo-page[data-living='tarde'] .ramo-bg-veil {
+  background: color-mix(in srgb, var(--ramo-flor) 6%, transparent);
+}
+
+.ramo-page[data-living='noite'] .ramo-bg-veil {
+  background: color-mix(in srgb, #0a1410 14%, transparent);
+}
+
+/*
+ * Quem pede mais contraste no sistema não quer atmosfera: o véu do Tema Vivo sai de
+ * cena (ele é decoração de clima, nunca informação) e o texto secundário vira o texto
+ * cheio. Vale para qualquer preset e qualquer fase do dia.
+ */
+@media (prefers-contrast: more) {
+  .ramo-page[data-living] .ramo-bg-veil {
+    background: transparent;
+  }
+
+  .theme-vitrine,
+  .theme-lousa,
+  .theme-bala,
+  .theme-mata,
+  .theme-noite,
+  .theme-areia,
+  .theme-ipe {
+    --color-text-muted: var(--color-text);
+  }
+}

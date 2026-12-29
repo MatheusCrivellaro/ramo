@@ -1,0 +1,179 @@
+/*
+ * Ramo — Estilos de botão da página pública.
+ * Duas dimensões independentes (btn-* = preenchimento, shape-* = contorno em
+ * themes.css) + hover-* + size-*. btn-cartao e hover-elevar são os defaults e
+ * coincidem com o comportamento base de LinkCard.css.
+ */
+
+/* ——— Estilos de preenchimento ——— */
+
+.btn-cheio .link-card {
+  background: var(--color-accent);
+  border-color: transparent;
+  color: var(--color-accent-contrast);
+}
+
+.btn-cheio .link-card--destaque {
+  box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent);
+}
+
+.btn-contorno .link-card:not(.link-card--destaque) {
+  background: transparent;
+  border: 1.8px solid var(--color-text);
+  color: var(--color-text);
+}
+
+.btn-contorno .link-card:not(.link-card--destaque):hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.btn-sombra-dura .link-card {
+  border: 1.8px solid var(--color-text);
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+.btn-vidro .link-card:not(.link-card--destaque) {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--btn-vidro-text, var(--color-text));
+}
+
+.btn-vidro .link-card:not(.link-card--destaque):hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+@supports not (backdrop-filter: blur(10px)) {
+  .btn-vidro .link-card {
+    background: rgba(255, 255, 255, 0.38);
+  }
+}
+
+.btn-flutuante .link-card {
+  border-color: transparent;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-text) 16%, transparent);
+}
+
+.btn-flutuante .link-card:hover {
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.btn-degrade .link-card {
+  background: linear-gradient(
+    120deg,
+    var(--btn-grad-0, var(--color-accent)),
+    var(--btn-grad-1, var(--color-accent-2))
+  );
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.btn-degrade .link-card:hover {
+  filter: saturate(1.15);
+}
+
+.btn-sombra-dura .link-card--destaque {
+  box-shadow: 4px 4px 0 var(--color-text);
+}
+
+/* ——— Animações de hover/toque ——— */
+
+.hover-elevar .link-card:hover,
+.hover-elevar .link-card:active {
+  transform: translateY(-2px);
+}
+
+.hover-encher .link-card {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hover-encher .link-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-out);
+}
+
+.hover-encher .link-card:hover::before,
+.hover-encher .link-card:focus-visible::before,
+.hover-encher .link-card:active::before {
+  transform: scaleX(1);
+}
+
+.hover-encher .link-card:hover,
+.hover-encher .link-card:focus-visible,
+.hover-encher .link-card:active {
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}
+
+/* Sobre o estilo Cheio o preenchimento precisa de um tom próprio — acento
+   sobre acento seria um hover invisível. Enche com o acento escurecido. */
+.btn-cheio.hover-encher .link-card::before {
+  background: color-mix(in srgb, var(--color-accent) 72%, #10231a);
+}
+
+.hover-brilho .link-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-brilho .link-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  transition: left 500ms ease;
+}
+
+.hover-brilho .link-card:hover::after,
+.hover-brilho .link-card:active::after {
+  left: 130%;
+}
+
+/* Pressionar/clicar genérico: o cartão afunda levemente, como um botão físico. */
+.hover-pressionar .link-card:hover,
+.hover-pressionar .link-card:active {
+  transform: scale(0.97);
+}
+
+/* Sombra dura: o clique empurra o cartão para dentro da sombra (4px → 2px). */
+.btn-sombra-dura.hover-pressionar .link-card:hover,
+.btn-sombra-dura.hover-pressionar .link-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-accent);
+}
+
+/* Flutuante: pressionar aproxima o cartão da superfície (sombra encolhe). */
+.btn-flutuante.hover-pressionar .link-card:hover,
+.btn-flutuante.hover-pressionar .link-card:active {
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+/* ——— Tamanhos ——— */
+
+.size-compacto .link-card {
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 1rem;
+}
+
+.size-confortavel .link-card {
+  min-height: 74px;
+  padding: 20px;
+  font-size: 1.1875rem;
+}

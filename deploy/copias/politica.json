@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SoGravaVindoDoServidor",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::SEU_BALDE/diario/*",
+      "Condition": {
+        "IpAddress": {
+          "aws:SourceIp": "IP_DO_SERVIDOR/32"
+        }
+      }
+    },
+    {
+      "Sid": "SoComConexaoSegura",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::SEU_BALDE",
+        "arn:aws:s3:::SEU_BALDE/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    }
+  ]
+}

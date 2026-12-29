@@ -1,0 +1,54 @@
+.save-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: var(--adm-text-muted);
+  white-space: nowrap;
+}
+
+.save-indicator__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--adm-border);
+  flex-shrink: 0;
+}
+
+.save-indicator--saving .save-indicator__dot {
+  background: var(--adm-warn);
+  animation: save-blink 1s ease-in-out infinite;
+}
+
+.save-indicator--saved .save-indicator__dot {
+  background: var(--adm-ok);
+}
+
+.save-indicator--motivo { white-space: normal; }
+.save-indicator--motivo,
+.save-indicator--error {
+  color: var(--adm-danger);
+}
+.save-indicator--motivo .save-indicator__dot,
+.save-indicator--error .save-indicator__dot {
+  background: var(--adm-danger);
+}
+
+@keyframes save-blink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.save-indicator__retry {
+  font: inherit;
+  color: var(--adm-accent);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-indicator--saving .save-indicator__dot { animation: none; }
+}

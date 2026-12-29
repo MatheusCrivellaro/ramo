@@ -1,0 +1,103 @@
+/*
+ * Ramo — Pares tipográficos novos da página pública.
+ * Os três pares originais (organico, classico, moderno) seguem em themes.css.
+ */
+
+.font-editorial {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+}
+
+.font-amigavel {
+  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+.font-impacto {
+  --font-display: 'Archivo Black', system-ui, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+}
+
+/* Impacto grita: o nome vai para caixa alta (Archivo Black não tem pesos além do 400). */
+.font-impacto .profile-header__name {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.font-tecnico {
+  --font-display: 'Space Mono', ui-monospace, Consolas, monospace;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.font-elegante {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+}
+
+.font-manuscrito {
+  --font-display: 'Caveat', cursive;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+.font-delicado {
+  --font-display: 'Dancing Script', cursive;
+  --font-body: 'Jost', system-ui, sans-serif;
+}
+
+.font-letreiro {
+  --font-display: 'Lobster', cursive;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+}
+
+.font-cartaz {
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+}
+
+.font-revista {
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+.font-geometrico {
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+}
+
+.font-vintage {
+  --font-display: 'Abril Fatface', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+}
+
+.font-retro {
+  --font-display: 'Righteous', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+.font-autoral {
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+.font-limpo {
+  --font-display: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+/* Famílias de um peso só: o navegador não deve engrossar a letra por conta própria. */
+.font-letreiro,
+.font-cartaz,
+.font-revista,
+.font-vintage,
+.font-retro {
+  font-synthesis-weight: none;
+}
+
+/* Letra corrida e de cartaz pedem o espaço original entre as letras. */
+.font-manuscrito .profile-header__name,
+.font-delicado .profile-header__name,
+.font-letreiro .profile-header__name,
+.font-cartaz .profile-header__name {
+  letter-spacing: 0;
+}

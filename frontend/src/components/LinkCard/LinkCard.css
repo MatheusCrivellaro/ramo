@@ -1,0 +1,198 @@
+.link-card-slot {
+  /* --stem-gutter abre espaço para o Caule; vira 0 quando não há caule, e os
+     cartões recuperam a largura com esta transição (fallback = espaçamento antigo). */
+  padding-left: var(--stem-gutter, var(--space-6));
+  transition: padding-left var(--dur-base) var(--ease-out);
+  animation: card-entrada 480ms var(--ease-out) both;
+  animation-delay: calc(min(var(--stagger-i, 0), 6) * 60ms + 260ms);
+}
+
+@keyframes card-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.link-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 18px;
+  background: var(--color-bg-elevated);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-link);
+  color: var(--card-text, var(--color-text));
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-accent);
+}
+
+.link-card:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.link-card__emoji {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.link-card__title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.link-card__seta {
+  flex-shrink: 0;
+  margin-right: -4px;
+  opacity: 0.6;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.link-card:hover .link-card__seta {
+  transform: translateX(3px);
+}
+
+.link-card__badge {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--color-highlight);
+  color: #141a3a;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* Destaque: a peça principal da vitrine, preenchida com a cor do dono. */
+.link-card--destaque {
+  min-height: 72px;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 1.1875rem;
+}
+
+.link-card--destaque:hover {
+  filter: brightness(1.07);
+}
+
+/* Recado: herda o tema, mas não parece clicável. */
+.page-text-block {
+  padding: 4px 8px;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.page-text-block__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.page-text-block__body {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.page-product-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px;
+  background: var(--color-bg-elevated);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--raio-painel);
+  color: var(--card-text, var(--color-text));
+}
+
+.page-product-card__foto {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: calc(var(--raio-painel) - 6px);
+  flex-shrink: 0;
+}
+
+.page-product-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.page-product-card__info .link-card__badge { align-self: flex-start; margin-top: 4px; }
+
+.page-product-card__nome {
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.page-product-card__preco {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* ---- Embed sob demanda ---- */
+.link-card-embed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.link-card-embed__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.link-card-embed__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.link-card-embed__abrir {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link-card-embed__abrir:hover,
+.link-card-embed__abrir:focus-visible {
+  text-decoration: underline;
+}

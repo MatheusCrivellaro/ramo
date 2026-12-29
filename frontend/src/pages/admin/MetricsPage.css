@@ -1,0 +1,12 @@
+.metrics-page { gap: 16px; max-width: 1040px; }
+.metrics-page .adm-page-header { flex-wrap: wrap; margin: 0; }
+.metrics-page__totais { display: flex; flex-wrap: wrap; gap: 16px 56px; margin-bottom: 24px; }
+.metrics-page__totais > div { display: grid; }
+.metrics-page__totais strong { font-family: var(--rm-letra); font-size: clamp(2.75rem, 6vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.metrics-page__dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; align-items: start; }
+.metrics-page__barras { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.metrics-page__barras li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+.metrics-page__barras li > span:first-child { overflow-wrap: anywhere; }
+.metrics-page__barras li > span:nth-child(2) { font-weight: 700; font-variant-numeric: tabular-nums; }
+.metrics-page__trilho { grid-column: 1 / -1; height: 10px; border-radius: 99px; overflow: hidden; background: var(--adm-surface-sunken); }
+.metrics-page__trilho span { display: block; height: 100%; background: var(--adm-accent); }

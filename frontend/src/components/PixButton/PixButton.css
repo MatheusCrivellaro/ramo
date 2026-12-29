@@ -1,0 +1,143 @@
+.pix-card.is-aberto {
+  grid-column: 1 / -1;
+}
+
+.pix-card__painel {
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-bg-elevated);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--raio-painel);
+  color: var(--card-text, var(--color-text));
+}
+
+.pix-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pix-card__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pix-card__eyebrow {
+  font-size: 0.875rem;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+.pix-card__key {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pix-card__button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pix-card__button:hover {
+  filter: brightness(1.08);
+}
+
+.pix-card__button[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.pix-card__pagar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1.5px solid var(--color-border);
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.pix-card__sugestoes {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.pix-card__sugestao {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.pix-card__sugestao:hover {
+  border-color: currentColor;
+}
+
+.pix-card__valor-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.pix-card__valor-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pix-card__valor-input {
+  font: inherit;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  color: inherit;
+  width: 100%;
+}
+
+.pix-card__erro {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.pix-card__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Sempre módulos escuros sobre branco, qualquer que seja o tema: é o que a câmera lê. */
+.pix-card__qr-svg {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px;
+  line-height: 0;
+}
+
+.pix-card__qr-svg svg {
+  width: 200px;
+  height: 200px;
+  display: block;
+}
+
+.pix-card__manual { margin: 0; font-size: 0.9375rem; }
+.pix-card__manual code { display: block; margin-top: 6px; font-size: 0.8125rem; overflow-wrap: anywhere; user-select: all; }

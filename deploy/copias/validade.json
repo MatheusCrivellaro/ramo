@@ -1,0 +1,6 @@
+{
+  "Rules": [
+    { "ID": "apagar-em-ate-14-dias", "Status": "Enabled", "Filter": {}, "Expiration": { "Days": 13 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 } }
+  ]
+}

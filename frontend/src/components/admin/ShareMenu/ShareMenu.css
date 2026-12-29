@@ -1,0 +1,45 @@
+.share-menu {
+  position: relative;
+}
+
+.share-menu__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(320px, 88vw);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.share-menu__warning {
+  color: var(--adm-text);
+  margin: 0;
+}
+
+.share-menu__url-row {
+  display: flex;
+  gap: 8px;
+}
+
+.share-menu__url-row .adm-input {
+  min-width: 0;
+}
+
+.share-menu__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--adm-border);
+}
+
+.share-menu__qr img {
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px;
+}
+
+.share-menu__panel.adm-card { border: 1px solid var(--adm-border); box-shadow: 0 16px 40px -12px rgb(8 11 28 / 0.35); }

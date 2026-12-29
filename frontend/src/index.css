@@ -1,0 +1,9 @@
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@import './styles/themes.css';
+@import './styles/page-theme/backgrounds.css';
+@import './styles/page-theme/buttons.css';
+@import './styles/page-theme/fonts.css';
+@import './styles/page-theme/link-media.css';
+@import './styles/page-theme/profile.css';
+@import './styles/page-theme/detalhes.css';

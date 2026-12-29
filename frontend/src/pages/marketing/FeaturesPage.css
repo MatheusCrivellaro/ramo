@@ -1,0 +1,17 @@
+.capitulo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 88px); align-items: center; margin-bottom: clamp(64px, 9vw, 120px); }
+.capitulo:nth-child(even) .capitulo__peca { order: 2; }
+
+.capitulo__peca { position: relative; display: grid; place-items: center; height: 620px; padding: 32px 20px; overflow: hidden; border-radius: 28px; isolation: isolate; }
+.capitulo__peca > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.capitulo__peca .fone { --escala: 0.68; }
+
+.capitulo dl { display: grid; gap: 22px; margin: 28px 0 0; }
+.capitulo dt { font-size: 1.1875rem; font-weight: 700; }
+.capitulo dd { margin: 4px 0 0; color: var(--rm-muted); }
+
+@media (max-width: 860px) {
+  .capitulo { grid-template-columns: minmax(0, 1fr); }
+  .capitulo:nth-child(even) .capitulo__peca { order: 0; }
+  .capitulo__peca { height: 520px; }
+  .capitulo__peca .fone { --escala: 0.56; }
+}

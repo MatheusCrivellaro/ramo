@@ -1,0 +1,275 @@
+/* Site do Ramo. Tokens em tokens.css (--rm-*); a letra do site é a Figtree. */
+
+.mk {
+  --rm-letra: 'Figtree Variable', system-ui, sans-serif;
+  background: var(--rm-white);
+  color: var(--rm-ink);
+  font-family: var(--rm-letra);
+  font-size: 1.0625rem;
+  overflow-x: clip;
+}
+
+:where(.mk) h1,
+:where(.mk) h2,
+:where(.mk) h3 {
+  font-family: var(--rm-letra);
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+
+:where(.mk) h1 { font-size: clamp(2.625rem, 5.4vw, 4.5rem); line-height: 1.02; }
+:where(.mk) h2 { font-size: clamp(2rem, 3.9vw, 3.125rem); }
+:where(.mk) h3 { font-size: 1.3125rem; line-height: 1.25; letter-spacing: -0.012em; }
+
+:where(.mk) p { text-wrap: pretty; }
+
+.mk-largura {
+  width: min(1280px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.mk-estreita { max-width: 760px; }
+
+.mk-secao { padding-block: clamp(64px, 9vw, 120px); }
+
+.mk-pagina { padding-block: clamp(40px, 6vw, 80px) clamp(64px, 9vw, 120px); }
+
+.mk-abre { padding-block: clamp(36px, 6vw, 88px) clamp(32px, 5vw, 72px); }
+.mk-abre h1 { max-width: 16ch; }
+
+.mk-lead {
+  margin: 16px 0 0;
+  max-width: 48ch;
+  font-size: 1.3125rem;
+  color: var(--rm-muted);
+}
+
+.mk-link {
+  color: var(--rm-blue);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.mk-pular {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 50;
+  padding: 10px 16px;
+  background: var(--rm-ink);
+  color: #fff;
+  border-radius: 8px;
+}
+
+.mk-pular:focus { top: 12px; }
+
+/* Botões */
+.mk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+}
+
+.mk-btn:active { transform: translateY(1px); }
+.mk-btn--p { min-height: 46px; padding: 0 18px; border-radius: 12px; font-size: 1rem; }
+.mk-btn--azul { background: linear-gradient(#3a55f0, #2039cf); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 10px 22px -10px rgb(32 57 207 / 0.75); }
+.mk-btn--azul:hover { background: var(--rm-blue-deep); }
+.mk-btn--claro { background: #fff; color: var(--rm-ink); box-shadow: inset 0 0 0 1.5px rgb(20 26 58 / 0.18); }
+.mk-btn--claro:hover { box-shadow: inset 0 0 0 1.5px var(--rm-ink); }
+.mk-btn--branco:hover { background: #e9ecff; }
+.mk-btn--g { min-height: 60px; padding-inline: 28px; font-size: 1.125rem; }
+.mk-btn--branco { background: #fff; color: var(--rm-ink); }
+
+/* Cabeçalho */
+.mk-topo { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / 0.88); backdrop-filter: blur(14px); }
+
+.mk-topo__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+.mk-topo__logo { text-decoration: none; }
+
+.mk-topo__nav { display: flex; align-items: center; gap: 28px; }
+
+.mk-topo__nav a:not(.mk-btn) {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.mk-topo__nav a:not(.mk-btn):hover,
+.mk-topo__nav a.active { color: var(--rm-blue); }
+
+.mk-topo__menu {
+  display: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #eef0f7;
+  font-weight: 650;
+}
+
+.mk-topo__criar { display: none; }
+
+@media (max-width: 860px) {
+  .mk-topo__linha { gap: 10px; }
+  .mk-topo__criar { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 14px; }
+  .mk-topo__menu { display: block; }
+
+  .mk-topo__nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    padding: 8px 20px 24px;
+    background: #fff;
+    box-shadow: 0 30px 40px -20px rgb(20 26 58 / 0.3);
+    font-size: 1.25rem;
+  }
+
+  .mk-topo__nav.is-aberto { display: flex; }
+  .mk-topo__nav a:not(.mk-btn) { padding: 12px 0; }
+  .mk-topo__nav .mk-btn { margin-top: 8px; min-height: 52px; }
+}
+
+/* Tabelas */
+.mk-tabela { margin-top: 32px; overflow-x: auto; }
+
+.mk-tabela table { width: 100%; min-width: 560px; border-collapse: collapse; }
+
+.mk-tabela th,
+.mk-tabela td {
+  padding: 16px 20px 16px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1.5px solid var(--rm-line);
+}
+
+.mk-tabela thead th { font-size: 1.125rem; border-bottom: 2px solid var(--rm-ink); }
+
+/* No celular as quatro colunas cabem na tela: escondida, a última passaria despercebida. */
+@media (max-width: 560px) {
+  .mk-tabela table { min-width: 0; table-layout: fixed; font-size: 0.9375rem; }
+  .mk-tabela th, .mk-tabela td { padding: 14px 8px 14px 0; }
+  .mk-tabela thead th { font-size: 0.9375rem; }
+  .mk-tabela thead th:first-child, .mk-tabela tbody th { width: 36%; }
+}
+.mk-tabela tbody th { font-weight: 600; width: 40%; }
+.mk-tabela small { display: block; margin-top: 4px; font-size: 1rem; font-weight: 400; color: var(--rm-muted); }
+.mk-sim { font-weight: 700; color: #0b7a47; }
+.mk-nao { color: var(--rm-muted); }
+
+/* Perguntas */
+.mk-duvidas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px clamp(24px, 5vw, 72px); align-items: start; }
+.mk-duvidas > h2 { position: sticky; top: 96px; }
+
+@media (max-width: 860px) {
+  .mk-duvidas { grid-template-columns: minmax(0, 1fr); }
+  .mk-duvidas > h2 { position: static; }
+}
+
+.mk-perguntas { margin: 0 0 28px; border-top: 1.5px solid var(--rm-line); }
+.mk-perguntas details { border-bottom: 1.5px solid var(--rm-line); }
+
+.mk-perguntas summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mk-perguntas summary::-webkit-details-marker { display: none; }
+
+.mk-perguntas summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin: 6px 4px 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast);
+}
+
+.mk-perguntas details[open] summary::after { transform: translateY(5px) rotate(225deg); }
+.mk-perguntas p { margin: 0 0 22px; max-width: 62ch; color: var(--rm-muted); }
+.mk-perguntas a { color: var(--rm-blue); font-weight: 600; }
+
+.mk-busca {
+  width: 100%;
+  height: 64px;
+  margin: 32px 0 0;
+  padding: 0 20px;
+  border: 1.5px solid #8a90b5;
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.ajuda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+.ajuda__lado { position: sticky; top: 104px; }
+.ajuda__respostas > .mk-ajuda__tema:first-of-type { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .ajuda { grid-template-columns: minmax(0, 1fr); }
+  .ajuda__lado { position: static; }
+}
+
+.mk-ajuda__tema { margin-top: 56px; }
+.mk-ajuda__tema h2 { font-size: 1.75rem; }
+.mk-ajuda__tema .mk-perguntas { margin-block: 16px 0; }
+
+/* Fecho */
+.mk-final { display: grid; justify-items: center; gap: 28px; padding: clamp(64px, 9vw, 110px) 20px; background: linear-gradient(150deg, #3350f2, #1a2fb8); color: #fff; text-align: center; }
+.mk-final :focus-visible { outline-color: #fff; }
+
+/* Rodapé */
+.mk-rodape { padding: 64px 0 40px; background: #0f1430; color: #fff; }
+.mk-rodape__grade { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.mk-rodape p { max-width: 34ch; margin: 18px 0 0; color: #c9cdea; }
+.mk-rodape nav { display: grid; gap: 4px; align-content: start; }
+.mk-rodape nav a { padding: 6px 0; text-decoration: none; overflow-wrap: anywhere; }
+.mk-rodape nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mk-rodape__legal.mk-largura { max-width: 1280px; margin: 40px auto 0; font-size: 0.9375rem; }
+.mk-rodape :focus-visible { outline-color: var(--rm-sun); }
+
+@media (max-width: 700px) {
+  .mk-rodape__grade { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* Textos legais */
+.mk-legal h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
+.mk-legal h2 { margin: 40px 0 10px; font-size: 1.5rem; }
+.mk-legal p, .mk-legal li { line-height: 1.6; }
+.mk-legal ul { padding-left: 1.2em; }
+.mk-legal a { color: var(--rm-blue); }

@@ -1,0 +1,79 @@
+.caule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+/* Enquanto uma aba dobra, o Caule some para reconstruir já no estado final. */
+.caule--rebuild {
+  opacity: 0;
+}
+
+/* Linha principal (broto, trepadeira, bambu) */
+.caule-linha {
+  fill: none;
+  stroke: var(--color-secondary);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+/* O url(#grad) é aplicado inline pelo componente (id único por instância). */
+
+/* Nós preenchidos (broto, pontinho da trepadeira) */
+.caule-no {
+  fill: var(--color-secondary);
+}
+
+/* Folha-amêndoa (folhas da trepadeira, broto terminal) */
+.caule-folha {
+  fill: var(--color-secondary);
+  opacity: 0.9;
+}
+
+/* Gomo do bambu (traço curto no nó) */
+.caule-gomo {
+  stroke: var(--color-secondary);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+/* Gota do orvalho + brilho + fio de gotinhas */
+.caule-gota {
+  fill: var(--color-secondary);
+}
+.caule-brilho {
+  fill: #ffffff;
+  opacity: 0.5;
+}
+.caule-poeira {
+  fill: var(--color-secondary);
+  opacity: 0.5;
+}
+
+/* Brotamento: só escala (não mexe na opacidade, que varia por ornamento). */
+@keyframes caule-brotar {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.caule-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: caule-brotar 420ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caule-anim {
+    animation: none;
+  }
+}
