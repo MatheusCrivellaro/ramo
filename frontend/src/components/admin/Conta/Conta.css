@@ -1,0 +1,31 @@
+.conta { max-width: 720px; gap: 16px; }
+.conta__bloco { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.conta__bloco p { margin: 0; }
+.conta__linha { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+.conta__linha > .adm-input, .conta__slug { flex: 1 1 240px; }
+
+.conta__slug {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1.5px solid var(--adm-border);
+  border-radius: var(--adm-raio);
+  background: var(--adm-surface-sunken);
+}
+
+.conta__slug:focus-within { outline: 2px solid var(--adm-accent); outline-offset: 1px; }
+.conta__slug span { color: var(--adm-text-muted); }
+.conta__slug input { flex: 1; min-width: 0; height: 43px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; outline: none; }
+
+.conta__campos { display: grid; gap: 14px; width: 100%; max-width: 420px; justify-items: start; }
+.conta__campos label { display: grid; gap: 6px; width: 100%; }
+.conta__ok { color: var(--adm-ok); font-weight: 600; }
+
+.conta__dns { width: 100%; margin: 0; padding: 16px; border-radius: var(--adm-raio); background: var(--adm-surface-sunken); }
+.conta__dns dt { font-weight: 700; }
+.conta__dns dt:not(:first-child) { margin-top: 14px; }
+.conta__dns dd { display: flex; gap: 10px; margin: 4px 0 0; }
+.conta__dns dd span { width: 48px; flex-shrink: 0; color: var(--adm-text-muted); }
+.conta__dns code { overflow-wrap: anywhere; user-select: all; }

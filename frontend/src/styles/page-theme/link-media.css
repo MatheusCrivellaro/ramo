@@ -1,0 +1,97 @@
+/*
+ * Ramo — Links com imagem: miniatura no cartão, cartão-post e imagem cheia.
+ * A classe link-card--imagem-cheia corresponde ao appearance 'destaque'
+ * (link-card--destaque já é o highlight histórico).
+ */
+
+/* ——— Miniatura ——— */
+
+.link-card__thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.size-compacto .link-card__thumb {
+  width: 36px;
+  height: 36px;
+}
+
+/* ——— Cartão-post ——— */
+
+/* Dupla classe (.link-card.link-card--post) para vencer a regra-base .link-card
+   independentemente da ordem de carregamento no bundle (base carrega depois). */
+.link-card.link-card--post {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.link-card--post .link-card__capa {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.link-card--post .link-card__rodape {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 12px 16px;
+}
+
+.link-card--post .link-card__title {
+  white-space: normal;
+}
+
+/* ——— Imagem cheia (appearance 'destaque') ——— */
+
+/* Dupla classe pela mesma razão do cartão-post (vencer a base por ordem). */
+.link-card.link-card--imagem-cheia {
+  position: relative;
+  min-height: 92px;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 12px 16px;
+}
+
+.link-card--imagem-cheia .link-card__fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.link-card--imagem-cheia .link-card__veu-imagem {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.62));
+}
+
+.link-card--imagem-cheia .link-card__title {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  white-space: normal;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.link-card--imagem-cheia .link-card__badge {
+  position: relative;
+}
+
+/*
+ * A forma pílula (--radius-link: 999px) deformaria os cartões de mídia em
+ * óvalos gigantes. Cartão é mídia, não botão: sob pílula, cap num raio de
+ * cartão. As outras formas (arredondado/reto/folha) continuam valendo.
+ */
+.shape-pilula .link-card--post,
+.shape-pilula .link-card--imagem-cheia {
+  border-radius: 20px;
+}

@@ -1,0 +1,55 @@
+.embed-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--raio-painel);
+  overflow: hidden;
+}
+
+/*
+ * A forma pílula (--radius-link: 999px) deformaria o contêiner 16:9 num
+ * óvalo gigante. Embed é mídia, não botão: sob pílula, cap num raio de
+ * cartão — mesmo padrão dos cartões de mídia (link-media.css).
+ */
+.shape-pilula .embed-frame {
+  border-radius: 20px;
+}
+
+.embed-frame--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--card-text, var(--color-text));
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 160ms ease;
+}
+
+.embed-frame--placeholder:hover,
+.embed-frame--placeholder:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.embed-frame__icone {
+  color: var(--color-accent);
+  display: inline-flex;
+}
+
+.embed-frame__label {
+  font-weight: 600;
+}
+
+.embed-frame__origem {
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+
+.embed-frame__iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}

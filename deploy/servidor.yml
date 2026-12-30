@@ -1,0 +1,9 @@
+# Complemento do docker-compose.yml usado por deploy/servidor.sh: o site chega montado.
+services:
+  web:
+    build: !override
+      context: ./site
+      dockerfile_inline: |
+        FROM caddy:2-alpine
+        COPY Caddyfile /etc/caddy/Caddyfile
+        COPY dist /srv/site

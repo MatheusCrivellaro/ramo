@@ -1,0 +1,73 @@
+.link-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.link-group__title {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3) var(--stem-gutter, var(--space-6));
+  transition: margin-left var(--dur-base) var(--ease-out);
+}
+
+.link-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: calc(100% - var(--stem-gutter, var(--space-6)));
+  margin-left: var(--stem-gutter, var(--space-6));
+  margin-bottom: var(--space-2);
+  transition: margin-left var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
+  padding: var(--space-2) 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.link-group__header:hover {
+  color: var(--color-text);
+}
+
+.link-group__chevron {
+  flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease-out);
+  color: var(--color-text-muted);
+}
+
+.link-group__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.link-group__body {
+  display: grid;
+  transition: grid-template-rows var(--dur-base) var(--ease-out);
+}
+
+.link-group__inner {
+  min-width: 0; /* palavra comprida quebra a linha em vez de alargar a página */
+  min-height: 0;
+}
+
+/* Corte só durante a animação da dobra e com a aba fechada — em repouso as
+   sombras e animações de hover dos cartões respiram livres. */
+.link-group__inner--clip {
+  overflow: hidden;
+}
+
+.link-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

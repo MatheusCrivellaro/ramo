@@ -1,0 +1,50 @@
+.fone {
+  position: relative;
+  width: calc(390px * var(--escala, 0.72) + 20px);
+  height: calc(790px * var(--escala, 0.72) + 20px);
+  padding: 10px;
+  border-radius: 48px;
+  background: linear-gradient(145deg, #3b3f4d, #14161d 30%, #14161d 70%, #2d303b);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.22), 0 2px 4px rgb(16 20 45 / 0.3), 0 36px 64px -20px rgb(16 20 45 / 0.5);
+  flex-shrink: 0;
+}
+
+.fone__tela {
+  width: 390px;
+  height: 790px;
+  overflow: hidden;
+  border-radius: calc(38px / var(--escala, 0.72));
+  transform: scale(var(--escala, 0.72));
+  transform-origin: 0 0;
+  isolation: isolate;
+}
+
+.fone__tela .ramo-page { min-height: 790px; }
+
+/* Celular com volume */
+.f3 { perspective: 1500px; flex-shrink: 0; }
+
+.f3__corpo {
+  position: relative;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(var(--inclina, 0deg) - var(--my, 0) * 7deg))
+    rotateY(calc(var(--giro, 0deg) + var(--mx, 0) * 11deg));
+}
+
+.f3__corpo > i, .f3__costas { position: absolute; inset: 0; border-radius: 48px; }
+.f3__corpo > i { background: #20232d; box-shadow: inset 0 0 0 1.5px #5b6072; }
+.f3__corpo > .fone { transform: translateZ(8px); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+
+.f3__costas {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, #2c3672, #10163a);
+  color: #fff;
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.18);
+  transform: translateZ(-9px) rotateY(180deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.f3__costas svg { width: 30%; height: auto; }

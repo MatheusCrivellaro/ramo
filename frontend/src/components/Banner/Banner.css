@@ -1,0 +1,147 @@
+/*
+ * Banner da página pública. As cores e a foto chegam por --cover-* e --toldo-*,
+ * montadas em themeStyle(); o recorte vale só para a arte, nunca para a frase.
+ */
+
+.ramo-cover {
+  --corte: 0px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  min-height: 132px;
+}
+
+.ramo-cover--baixa { min-height: 88px; }
+.ramo-cover--alta { min-height: 224px; }
+
+.ramo-cover__arte {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--cover-cor, var(--color-accent));
+}
+
+.ramo-cover--imagem .ramo-cover__arte::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cover-media, none) center / cover no-repeat;
+}
+
+.ramo-cover--imagem .ramo-cover__arte::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(10 14 12 / var(--cover-veu, 0.25));
+}
+
+.foco-topo .ramo-cover__arte::before { background-position: 50% 0; }
+.foco-base .ramo-cover__arte::before { background-position: 50% 100%; }
+
+/* ——— Recortes ——— */
+
+.corte-curva { --corte: 22px; }
+.corte-curva .ramo-cover__arte { border-radius: 0 0 50% 50% / 0 0 40px 40px; }
+
+.corte-diagonal { --corte: 34px; }
+.corte-diagonal .ramo-cover__arte { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), 0 100%); }
+
+.corte-onda { --corte: 24px; }
+.corte-onda .ramo-cover__arte {
+  --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V12C350 30 300 30 200 14S50 0 0 18Z'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 27px) no-repeat, var(--onda) bottom / 100% 28px no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 27px) no-repeat, var(--onda) bottom / 100% 28px no-repeat;
+}
+
+.corte-cartao {
+  width: min(100% - 24px, var(--column-max));
+  margin: 12px auto 0;
+}
+.corte-cartao .ramo-cover__arte { border-radius: var(--raio-painel, 16px); }
+
+/* ——— Frase ——— */
+
+.ramo-cover__texto {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  max-width: var(--column-max);
+  margin: 0;
+  padding: 14px 16px calc(14px + var(--corte));
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5.4vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--cover-tinta, #ffffff);
+}
+
+/* A foto de perfil cobre a parte de baixo: a frase sobe. */
+.ramo-page--com-capa .ramo-cover__texto {
+  padding-bottom: calc(var(--avatar) / 2 + 14px);
+}
+
+/* Sobre foto, estampa ou degradê a frase vai numa placa: a leitura não depende da arte. */
+.ramo-cover--imagem .ramo-cover__texto span,
+.ramo-cover--estampa .ramo-cover__texto span,
+.ramo-cover--degrade .ramo-cover__texto span {
+  padding: 0.22em 0.55em;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #141a3a;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  line-height: 1.65;
+}
+
+/* ——— Encontro com o perfil ——— */
+
+.ramo-page--com-capa .ramo-column {
+  z-index: 2;
+  margin-top: calc(var(--avatar) / -2);
+}
+
+.ramo-page--com-capa .profile-header { padding-top: 0; }
+.ramo-page--com-banner .profile-header { padding-top: var(--space-5); }
+
+/* ——— Toldo: opcional, uma das formas de abrir a página ——— */
+
+.ramo-toldo {
+  position: relative;
+  z-index: 2;
+  height: 92px;
+  /* A sombra fica no pai: a máscara do filho recortaria a própria sombra. */
+  filter: drop-shadow(0 5px 6px rgb(20 26 58 / 0.2));
+}
+
+.ramo-toldo::before {
+  --listra: 40px;
+  --bico: calc(var(--listra) / 2);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      rgb(255 255 255 / 0.16),
+      transparent 40% calc(100% - var(--bico) - 13px),
+      rgb(20 26 58 / 0.18) calc(100% - var(--bico) - 12px),
+      rgb(20 26 58 / 0.05) calc(100% - var(--bico) - 10px)
+    ),
+    linear-gradient(90deg, var(--toldo-a) 50%, var(--toldo-b) 0) calc(50% + var(--bico)) 0 /
+      calc(var(--listra) * 2) 100% repeat-x;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--bico) + 0.5px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--bico) - 0.6px), transparent var(--bico)) 50% 100% /
+      var(--listra) var(--bico) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--bico) + 0.5px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--bico) - 0.6px), transparent var(--bico)) 50% 100% /
+      var(--listra) var(--bico) repeat-x;
+}
+
+.ramo-page--com-toldo .profile-header {
+  padding-top: var(--space-5);
+}

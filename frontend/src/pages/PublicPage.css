@@ -1,0 +1,150 @@
+.ramo-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  transition: background-color 700ms ease;
+  isolation: isolate;
+  /* Painéis (Pix, produto, vídeo) nunca viram pílula nem folha: têm conteúdo dentro. */
+  --raio-painel: 16px;
+  --avatar: 104px;
+}
+
+.shape-reto {
+  --raio-painel: 4px;
+}
+
+.ramo-bg-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: transparent;
+  transition: background-color 1400ms ease;
+}
+
+.ramo-column {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  width: 100%;
+  max-width: var(--column-max);
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  flex: 1;
+}
+
+/* O balcão: Pix e contato lado a lado, como as coisas que ficam no caixa. */
+.ramo-column__utilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.ramo-column__utilities:empty {
+  display: none;
+}
+
+.balcao-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: var(--radius-link);
+  border: 1.5px solid var(--color-text);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.balcao-botao:hover,
+.balcao-botao[aria-expanded='true'] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.google-badge {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 400px) {
+  .ramo-column {
+    padding-inline: var(--space-5);
+  }
+}
+
+/* O véu do Tema Vivo faz um cross-fade de cor (1400ms) ao trocar de fase do dia,
+   e `.ramo-page` tem sua própria transição de fundo (700ms). É risco vestibular
+   baixo (cor, não movimento), mas é movimento CSS de verdade — suprime sob
+   prefers-reduced-motion como qualquer outra transição do produto.
+   Ver docs/acessibilidade-tema-vivo.md para o histórico dessa correção. */
+@media (prefers-reduced-motion: reduce) {
+  .ramo-page,
+  .ramo-bg-veil {
+    transition: none;
+  }
+}
+
+/* Quem chega vê o toldo desenrolar. Na prévia do painel ele já está aberto. */
+@media (prefers-reduced-motion: no-preference) {
+  .pagina-aberta .ramo-toldo { transform-origin: 50% 0; animation: toldo-abre 700ms cubic-bezier(0.3, 1.35, 0.5, 1); }
+}
+
+@keyframes toldo-abre {
+  from { transform: scaleY(0.2); }
+}
+
+/* As três partes da coluna só viram caixas no computador. */
+.ramo-column__topo,
+.ramo-column__itens,
+.ramo-column__fim { display: contents; }
+
+/* Computador: apresentação de um lado, itens do outro. Só na página de verdade:
+   as prévias são telas de celular, mesmo dentro de uma janela larga. */
+@media (min-width: 900px) {
+  .pagina-aberta .ramo-cover { min-height: 220px; }
+  .pagina-aberta .ramo-cover--baixa { min-height: 150px; }
+  .pagina-aberta .ramo-cover--alta { min-height: 320px; }
+
+  .pagina-aberta .ramo-page--larga .ramo-column {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-5) 56px;
+    max-width: 1040px;
+    padding-bottom: var(--space-7);
+  }
+
+  .pagina-aberta .ramo-page--larga :is(.ramo-column__topo, .ramo-column__itens, .ramo-column__fim) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .pagina-aberta .ramo-page--larga .ramo-column__itens { grid-column: 2; grid-row: 1 / 3; padding-top: var(--space-6); }
+  .pagina-aberta .ramo-page--larga.ramo-page--com-capa .ramo-column__itens { padding-top: calc(var(--avatar) / 2 + var(--space-6)); }
+  .pagina-aberta .ramo-page--larga .corte-cartao { width: min(100% - 48px, 992px); }
+  .pagina-aberta .ramo-page--larga .link-group__list:has(.page-product-card) { display: grid; grid-template-columns: 1fr 1fr; }
+  .pagina-aberta .ramo-page--larga .link-card-slot:not(:has(.page-product-card)) { grid-column: 1 / -1; }
+  .pagina-aberta .ramo-page--larga .grade-links--2 { grid-template-columns: repeat(3, 1fr); }
+  .pagina-aberta .ramo-page--larga .grade-links--3 { grid-template-columns: repeat(4, 1fr); }
+  /* Dois ou quatro produtos fecham a grade em pares, sem sobrar um sozinho. */
+  .pagina-aberta .ramo-page--larga .grade-links--2:has(> :last-child:is(:nth-child(2), :nth-child(4))) { grid-template-columns: repeat(2, 1fr); }
+  .pagina-aberta .ramo-page--larga .ramo-column__utilities { grid-template-columns: 1fr; }
+  .pagina-aberta .sacola { width: 480px; }
+}

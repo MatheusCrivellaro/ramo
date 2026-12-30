@@ -1,0 +1,29 @@
+.lugar { display: grid; gap: 10px; }
+.lugar .adm-help { margin: 0; }
+.lugar .adm-help:empty { display: none; }
+.lugar__aqui { justify-content: center; min-height: 48px; }
+.lugar__voltar { justify-self: start; }
+.lugar__atual { display: flex; align-items: center; gap: 10px; }
+.lugar__atual svg { flex-shrink: 0; color: var(--adm-accent); }
+.lugar__atual strong { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.lugar__numero { max-width: 140px; }
+
+.lugar__lista { margin: 0; padding: 0; list-style: none; border: 1.5px solid var(--adm-border); border-radius: 14px; background: var(--adm-surface); overflow: hidden; }
+.lugar__lista li + li { border-top: 1px solid var(--adm-border); }
+.lugar__lista button { display: grid; gap: 2px; width: 100%; min-height: 56px; padding: 10px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.lugar__lista button:hover { background: var(--adm-ativo); }
+.lugar__lista button:focus-visible { outline-offset: -3px; }
+.lugar__lista span { font-size: 0.875rem; color: var(--adm-text-muted); }
+
+.mapa-pino { position: relative; height: 240px; border-radius: 14px; overflow: hidden; background: #e8e6df; }
+.mapa-pino__area { position: absolute; inset: 0; user-select: none; }
+.mapa-pino__area.is-solto { cursor: grab; touch-action: none; }
+.mapa-pino__area.is-solto:active { cursor: grabbing; }
+.mapa-pino__ajustar { position: absolute; left: 10px; bottom: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #11162f; color: #fff; font: inherit; font-weight: 650; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); cursor: pointer; }
+.mapa-pino__area:focus-visible { outline-offset: -4px; }
+.mapa-pino__area img { position: absolute; top: 50%; left: 50%; width: 256px; height: 256px; max-width: none; pointer-events: none; }
+.mapa-pino__pino { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.35)); pointer-events: none; }
+.mapa-pino__zoom { position: absolute; top: 10px; right: 10px; display: grid; gap: 6px; }
+.mapa-pino__zoom button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: #fff; color: #11162f; font: 600 1.375rem/1 inherit; box-shadow: 0 2px 8px rgb(0 0 0 / 0.25); cursor: pointer; }
+.mapa-pino__zoom button:disabled { color: #9a9db0; }
+.mapa-pino__credito { position: absolute; right: 0; bottom: 0; padding: 2px 6px; background: rgb(255 255 255 / 0.85); color: #333; font-size: 0.6875rem; }

@@ -1,0 +1,149 @@
+.grade-links {
+  display: grid;
+  gap: 10px;
+  /* alinha com os cartões (mesmo gutter do Caule; some junto no "sem caule") */
+  padding-left: var(--stem-gutter, var(--space-6));
+  transition: padding-left var(--dur-base) var(--ease-out);
+}
+
+.grade-links--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grade-links--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grade-links__celula {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 1;
+  padding: 12px;
+  border-radius: var(--radius-link);
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+}
+
+.grade-links__celula img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* A legenda fica sobre um degradê escuro: legível em qualquer foto. */
+.grade-links__celula:not(.grade-links__celula--sem-imagem, .grade-links__celula--texto)::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(10 14 30 / 0.78));
+}
+
+.grade-links__celula:not(.grade-links__celula--sem-imagem, .grade-links__celula--texto) .grade-links__titulo {
+  z-index: 1;
+}
+
+.grade-links__celula:hover img {
+  transform: scale(1.06);
+}
+
+.grade-links__celula:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.grade-links__titulo {
+  position: relative;
+  width: 100%;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.grade-links__celula--sem-imagem {
+  aspect-ratio: auto;
+  min-height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.grade-links__celula--sem-imagem .grade-links__titulo {
+  color: var(--card-text, var(--color-text));
+  text-shadow: none;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Bloco de texto num grupo em grade: linha inteira, não uma célula quadrada
+   — o corpo não é truncado nem cortado (mesmos tokens das outras células). */
+.grade-links__celula--texto {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.grade-links__texto-corpo {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--card-text, var(--color-text));
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.grade-links__emoji {
+  position: relative;
+  font-size: 1.4rem;
+}
+
+/* Sob pílula (--radius-link: 999px) as células quadradas virariam círculos;
+   mantém um quadrado arredondado, consistente com os cartões de mídia. */
+.shape-pilula .grade-links__celula {
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grade-links__celula:hover img {
+    transform: none;
+  }
+}
+
+/* Produto na grade: foto, nome e preço embaixo, e o "+" no canto da foto. */
+.produto-grade {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--raio-painel);
+  color: var(--card-text, var(--color-text));
+}
+
+.produto-grade > img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.produto-grade__texto { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 10px 12px 12px; }
+.produto-grade__nome { margin: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.produto-grade__preco { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
+
+.produto-grade :is(.pedir, .contador) { position: absolute; top: 8px; right: 8px; box-shadow: 0 0 0 2px var(--color-bg), 0 6px 14px rgb(8 11 28 / 0.28); }
+.produto-grade--sem-foto .produto-grade__texto { padding-bottom: 60px; }
+.produto-grade--sem-foto :is(.pedir, .contador) { top: auto; right: 10px; bottom: 10px; box-shadow: none; }
+.grade-links--3 .produto-grade__texto { padding-inline: 9px; }
+.grade-links--3 .produto-grade__preco { font-size: 1rem; }
+
+.grade-links__inteira { grid-column: 1 / -1; min-width: 0; }
+.produto-grade { min-width: 0; }
+.produto-grade .link-card__badge { align-self: flex-start; font-size: 0.8125rem; padding: 5px 8px; overflow-wrap: anywhere; }

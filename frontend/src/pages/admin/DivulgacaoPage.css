@@ -1,0 +1,147 @@
+.divulgacao__sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.print-sheet {
+  background: #ffffff;
+  color: #1a1a1a;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.print-sheet__formato {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: #4a5078;
+}
+
+.print-sheet__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  border: 2px solid #141a3a;
+  overflow: hidden;
+  padding: 0 0 22px;
+}
+
+.print-sheet__nome {
+  margin: 0;
+  padding: 0 16px;
+  font-family: var(--rm-letra);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #141a3a;
+}
+
+.print-sheet__qr {
+  width: 100%;
+  max-width: 62%;
+  height: auto;
+}
+
+.print-sheet__instrucao {
+  margin: 0;
+  padding: 0 18px;
+  color: #1a1a1a;
+}
+
+.print-sheet__slug {
+  margin: 0;
+  padding: 0 14px;
+  font-weight: 600;
+  font-size: 1rem;
+  word-break: break-all;
+}
+
+/* Tamanhos aproximados de preview na tela (escala reduzida) */
+.print-sheet--a6 { width: 230px; }
+.print-sheet--a5 { width: 280px; }
+.print-sheet--a4 { width: 380px; }
+.print-sheet--a4 .print-sheet__nome { font-size: 2.75rem; }
+.print-sheet--a6 .print-sheet__nome { font-size: 1.375rem; }
+
+@media print {
+  /* Só as folhas imprimem — o chrome do painel some. */
+  .adm-sidebar,
+  .adm-topbar,
+  .adm-bottomnav,
+  .divulgacao__intro,
+  .divulgacao__link,
+  .print-sheet__formato,
+  .print-sheet--fora,
+  .aviso {
+    display: none !important;
+  }
+
+  /* O wrapper do painel tem padding (16px laterais + folga do bottom-nav no
+     mobile) que vazaria para o papel — na impressão as folhas mandam sozinhas. */
+  .adm-shell,
+  .adm-shell__main,
+  .adm-shell__content,
+  .divulgacao {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    display: block !important;
+  }
+
+  .divulgacao__sheets {
+    display: block;
+  }
+
+  .print-sheet {
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Quebra só ENTRE folhas — quem abre a página é a segunda em diante, para não sobrar folha em branco. */
+  .print-sheet:not(.print-sheet--fora) ~ .print-sheet:not(.print-sheet--fora) {
+    page-break-before: always;
+  }
+
+  /* Dimensões dentro da ÁREA ÚTIL do papel: o @page reserva 10mm por lado,
+     então a folha A4 precisa caber em 190×277mm — no tamanho do papel inteiro
+     ela cortaria a borda direita e estouraria para uma página extra. */
+  .print-sheet--a6 { width: 105mm; height: 148mm; }
+  .print-sheet--a5 { width: 148mm; height: 210mm; }
+  .print-sheet--a4 { width: 190mm; height: 277mm; }
+
+  .print-sheet--a4 .print-sheet__qr { max-width: 120mm; }
+  .print-sheet--a5 .print-sheet__qr { max-width: 90mm; }
+  .print-sheet--a6 .print-sheet__qr { max-width: 65mm; }
+  .print-sheet__inner { width: 100%; height: 100%; justify-content: space-between; padding-bottom: 8%; }
+  .print-sheet--a4 .print-sheet__nome { font-size: 40pt; }
+  .print-sheet--a5 .print-sheet__nome { font-size: 30pt; }
+  .print-sheet--a4 .print-sheet__instrucao { font-size: 18pt; }
+  .print-sheet--a5 .print-sheet__instrucao { font-size: 14pt; }
+  .print-sheet--a4 .print-sheet__slug { font-size: 16pt; }
+}
+
+@page {
+  margin: 10mm;
+}
+
+.print-sheet__toldo { display: block; width: 100%; }
+.divulgacao__link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.divulgacao__endereco { margin: 4px 0 8px; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
+.divulgacao__acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.divulgacao__cartazes { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
+.divulgacao__cartazes > div { flex: 1 1 260px; max-width: 60ch; }
+/* O cartaz é sempre papel branco: a cor não acompanha o tema escuro do painel. */
+.print-sheet__formato button { min-height: 44px; padding: 0; border: 0; background: none; color: #2039cf; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }

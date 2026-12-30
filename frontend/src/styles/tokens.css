@@ -1,0 +1,154 @@
+/*
+ * Ramo — Design tokens.
+ * Identidade "Fachada" (docs/identidade-visual.md): cada página é uma fachada de loja,
+ * com toldo listrado, letreiro pintado e plaquinha de aberto. Os temas das páginas
+ * remapeiam os tokens semânticos (--color-*); a marca usa os --rm-* direto.
+ */
+
+:root {
+  /* Marca */
+  --rm-ink: #141a3a;
+  --rm-blue: #2340e0;
+  --rm-blue-deep: #1a31b4;
+  --rm-tomato: #ff5a3c;
+  --rm-sun: #ffc933;
+  --rm-pink: #ffc2cf;
+  --rm-mint: #bfe6d3;
+  --rm-haze: #eef0fb;
+  --rm-muted: #4a5078;
+  --rm-line: #d9dcef;
+  --rm-white: #ffffff;
+  --rm-letra: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+
+  /* Paleta histórica, ainda usada pelos presets mata, noite, areia e ipê. */
+  --ramo-nevoa: #f1f4ec;
+  --ramo-mata: #1f3327;
+  --ramo-ipe: #d8517e;
+  --ramo-samambaia: #7c9c85;
+  --ramo-flor: #f3c862;
+  --ramo-noite: #111c15;
+
+  /* Semânticos: padrão "vitrine" */
+  --color-bg: #ffffff;
+  --color-bg-elevated: #f3f4fd;
+  --color-text: var(--rm-ink);
+  --color-text-muted: color-mix(in srgb, var(--rm-ink) 76%, transparent);
+  --color-accent: var(--rm-blue);
+  --color-accent-contrast: #ffffff;
+  --color-secondary: var(--rm-muted);
+  --color-highlight: var(--rm-sun);
+  --color-border: color-mix(in srgb, var(--rm-ink) 16%, transparent);
+  --color-focus-ring: var(--color-accent);
+
+  --font-display: 'Gabarito', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  --radius-link: 14px;
+  --radius-avatar: 999px;
+  --radius-badge: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --column-max: 480px;
+
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-caule: 900ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.carregando {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.carregando svg {
+  width: 52px;
+  height: auto;
+  animation: carregando 1s ease-in-out 300ms infinite alternate;
+  opacity: 0;
+}
+
+@keyframes carregando {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+/* Na página da loja o anel de foco segue a tinta do tema, que sempre contrasta com o fundo. */
+.ramo-page { --color-focus-ring: var(--color-text); }

@@ -1,0 +1,54 @@
+/*
+ * Ramo — Ajustes finos da página (theme.details). Cada classe só existe quando
+ * o dono foge do padrão; ver classesDosDetalhes() em utils/theme.ts.
+ */
+
+/* ——— Nome e foto ——— */
+.nome-pequeno { --nome-corpo: clamp(1.5rem, 7cqi, 2rem); }
+.nome-grande { --nome-corpo: clamp(2.5rem, 13cqi, 3.5rem); }
+.nome-enorme { --nome-corpo: clamp(3rem, 17cqi, 4.75rem); }
+.nome-enorme .profile-header__name { line-height: 0.95; }
+.nome-maiusculas .profile-header__name { text-transform: uppercase; }
+
+.ramo-page.foto-pequeno { --avatar: 76px; }
+.ramo-page.foto-grande { --avatar: 144px; }
+
+/* ——— Tudo à esquerda ——— */
+.alinha-esquerda .profile-header { align-items: flex-start; text-align: left; }
+.alinha-esquerda .open-now-badge { align-self: flex-start; }
+.alinha-esquerda .social-icons { justify-content: flex-start; }
+.alinha-esquerda .page-text-block { padding-inline: 0; text-align: left; }
+
+/* ——— Botões ——— */
+.botao-centro .link-card__title { padding-inline: 26px; text-align: center; }
+.botao-centro .link-card__emoji { position: absolute; left: 18px; }
+.botao-centro .link-card__seta { position: absolute; right: 16px; margin: 0; }
+.botao-centro .link-card__thumb + .link-card__title { padding-left: 0; }
+.botao-sem-seta .link-card__seta { display: none; }
+
+/* ——— Espaço entre os itens ——— */
+.espaco-junto .link-group__list { gap: 6px; }
+.espaco-solto .link-group__list { gap: 20px; }
+.espaco-junto .links-column__groups { gap: var(--space-5); }
+
+/* ——— Redes sociais ——— */
+.redes-cheio .social-icons__link {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+.redes-simples .social-icons { gap: 0; }
+.redes-simples .social-icons__link { border-color: transparent; }
+
+/* ——— Entrada dos links ——— */
+.entrada-surgir .link-card-slot { animation-name: card-surge; }
+.entrada-deslizar .link-card-slot { animation-name: card-desliza; }
+.entrada-nenhuma .link-card-slot { animation: none; }
+
+@keyframes card-surge {
+  from { opacity: 0; }
+}
+
+@keyframes card-desliza {
+  from { opacity: 0; transform: translateX(-28px); }
+}

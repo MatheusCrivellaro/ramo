@@ -1,0 +1,53 @@
+.ciclo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--rm-haze);
+  color: var(--rm-ink);
+}
+
+.ciclo label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 2px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ciclo label.is-on {
+  background: var(--rm-ink);
+  color: #ffffff;
+}
+
+.ciclo label:focus-within {
+  outline: 2px solid var(--rm-blue);
+  outline-offset: 2px;
+}
+
+.ciclo input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ciclo small {
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--rm-sun);
+  color: var(--rm-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Tela estreita: as opções continuam lado a lado, com a economia embaixo de "Por ano". */
+@media (max-width: 400px) {
+  .ciclo { flex-wrap: nowrap; }
+  .ciclo label { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 10px; white-space: nowrap; }
+}

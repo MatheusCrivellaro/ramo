@@ -1,0 +1,129 @@
+.editor-page { display: flex; flex-direction: column; }
+.editor-page__controls { display: contents; }
+.editor-page__cabeca { order: 1; }
+.editor-page__cabeca .adm-page-header { margin-bottom: 14px; }
+.editor-page__tabs { order: 2; }
+.editor-page__preview { order: 3; }
+.editor-page__panel { order: 4; min-width: 0; }
+
+.editor-page__aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin: 0 0 14px;
+  padding: 6px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--adm-danger) 9%, var(--adm-surface));
+  color: var(--adm-danger);
+  font-weight: 600;
+}
+
+.editor-page__aviso a { padding-block: 6px; color: inherit; text-underline-offset: 4px; }
+
+.editor-page__tabs {
+  position: sticky;
+  top: 8px;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--adm-surface);
+  box-shadow: var(--adm-sombra), 0 0 0 1px var(--adm-border);
+}
+
+.editor-page__tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--adm-text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.editor-page__tab:hover { color: var(--adm-text); }
+.editor-page__tab.is-active { background: var(--adm-text); color: var(--adm-surface); }
+
+@media (max-width: 560px) {
+  .editor-page__tab { flex-direction: column; gap: 2px; min-height: 52px; padding: 0; font-size: 0.875rem; }
+}
+
+@media (max-width: 1080px) {
+  /* A prévia espera no botão flutuante; na aba Visual ela acompanha a tela, em miniatura. */
+  .editor-page__preview:not(.is-ampliada) { display: none; }
+
+  .editor-page--visual .editor-page__tabs { position: static; }
+
+  .editor-page--visual .editor-page__preview:not(.is-ampliada) {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    display: block;
+    margin: 0 calc(clamp(16px, 3vw, 36px) * -1) 14px;
+    padding: 10px 0;
+    background: var(--adm-bg);
+    border-bottom: 1px solid var(--adm-border);
+  }
+
+  .editor-page--visual .editor-page__preview:not(.is-ampliada) .phone-frame__topbar { display: none; }
+
+  .editor-page--visual .editor-page__preview:not(.is-ampliada) .phone-frame__device {
+    width: 236px;
+    height: min(30svh, 270px);
+    aspect-ratio: auto;
+    padding: 0;
+    border-radius: 18px;
+    background: none;
+    box-shadow: 0 0 0 1.5px var(--adm-campo);
+    overflow: hidden;
+  }
+
+  .editor-page--visual .editor-page__preview:not(.is-ampliada) .phone-frame__screen { zoom: 0.6; border-radius: 0; }
+
+  .editor-page__preview.is-ampliada { position: fixed; inset: 0; z-index: 40; background: var(--adm-surface); }
+  .is-ampliada .phone-frame { height: 100%; gap: 0; }
+  .is-ampliada .phone-frame__topbar { max-width: none; padding: 10px 16px; border-bottom: 1px solid var(--adm-border); }
+  .is-ampliada .phone-frame__voltar { display: inline-flex; }
+  .is-ampliada .phone-frame__device { flex: 1; min-height: 0; max-width: 520px; aspect-ratio: auto; padding: 0; border-radius: 0; background: none; }
+  .is-ampliada .phone-frame__screen { border-radius: 0; }
+
+  .editor-page__ver {
+    position: fixed;
+    left: 50%;
+    translate: -50%;
+    bottom: 24px;
+    z-index: 15;
+    border-radius: 99px;
+    box-shadow: 0 12px 28px -8px rgb(20 26 58 / 0.55);
+  }
+}
+
+@media (max-width: 860px) {
+  .editor-page__ver { left: auto; right: 14px; translate: none; bottom: calc(74px + env(safe-area-inset-bottom)); }
+  /* Quem está digitando precisa ver a lista e os botões do formulário. */
+  .editor-page:has(input:not([type='checkbox']):focus, textarea:focus) .editor-page__ver { display: none; }
+}
+
+@media (min-width: 1081px) {
+  .editor-page { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; max-width: 1200px; }
+  .editor-page__controls { display: block; min-width: 0; }
+  .editor-page__preview { position: sticky; top: 16px; }
+  .editor-page__preview .phone-frame__device { max-height: calc(100svh - 96px); }
+  .editor-page__ver { display: none; }
+}
+
+/* Na aba Visual a miniatura já mostra o resultado. */
+.editor-page--visual .editor-page__ver { display: none; }

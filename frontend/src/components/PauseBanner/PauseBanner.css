@@ -1,0 +1,18 @@
+.pause-banner {
+  padding: 14px 18px;
+  text-align: center;
+  background: var(--color-highlight);
+  color: #141a3a;
+  border-radius: 12px;
+}
+
+.pause-banner__message {
+  margin: 0;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.pause-banner__until {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+}

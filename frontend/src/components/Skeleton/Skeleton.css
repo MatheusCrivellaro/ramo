@@ -1,0 +1,72 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+}
+
+.skeleton__avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: var(--radius-avatar);
+}
+
+.skeleton__line {
+  border-radius: 6px;
+}
+
+.skeleton__line--name {
+  width: 160px;
+  height: 22px;
+  margin-top: var(--space-2);
+}
+
+.skeleton__line--bio {
+  width: 220px;
+  height: 14px;
+}
+
+.skeleton__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-6);
+}
+
+.skeleton__card {
+  height: 60px;
+  border-radius: var(--radius-link);
+}
+
+.skeleton__avatar,
+.skeleton__line,
+.skeleton__card {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--color-secondary) 14%, transparent) 30%,
+    color-mix(in srgb, var(--color-secondary) 24%, transparent) 50%,
+    color-mix(in srgb, var(--color-secondary) 14%, transparent) 70%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulso {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton__avatar,
+  .skeleton__line,
+  .skeleton__card {
+    animation: none;
+    background-position: 0 0;
+  }
+}

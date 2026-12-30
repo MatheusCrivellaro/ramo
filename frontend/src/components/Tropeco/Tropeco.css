@@ -1,0 +1,3 @@
+.tropeco { display: grid; align-content: center; justify-items: start; gap: 12px; min-height: 100svh; max-width: 32rem; margin-inline: auto; padding: 24px; }
+.tropeco h1, .tropeco p { margin: 0; }
+.tropeco button { min-height: 48px; margin-top: 12px; padding: 0 20px; border: 0; border-radius: 12px; background: #2340e0; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }

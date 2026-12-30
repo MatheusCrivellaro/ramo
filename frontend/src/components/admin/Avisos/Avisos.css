@@ -1,0 +1,5 @@
+.aviso { display: grid; justify-items: start; gap: 12px; margin-bottom: 16px; }
+.aviso p { margin: 0; }
+.aviso form { display: grid; justify-items: start; gap: 10px; width: 100%; }
+.aviso textarea { width: 100%; height: auto; padding-block: 10px; resize: vertical; }
+.aviso--grave { border: 2px solid #c22a12; }

@@ -1,0 +1,70 @@
+/* A tela inteira é uma porta de aço baixada. */
+.porta-fechada {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: repeating-linear-gradient(rgb(255 255 255 / 0.12) 0 2px, transparent 2px 34px, rgb(0 0 0 / 0.22) 34px 40px), var(--rm-blue);
+  color: #fff;
+}
+
+.porta-fechada__logo { display: inline-block; margin: 0 clamp(20px, 5vw, 64px); padding: 18px 20px; background: #fff; color: var(--rm-ink); text-decoration: none; }
+
+.porta-fechada__miolo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 32px clamp(20px, 5vw, 64px) 56px; }
+
+.porta-fechada__placa {
+  align-self: flex-start;
+  margin: 0 0 clamp(24px, 5vh, 52px);
+  padding: 0.1em 0.28em 0.14em;
+  border: 5px solid #fff;
+  outline: 5px solid var(--rm-ink);
+  background: #d8301b;
+  font-family: var(--rm-letra);
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  transform-origin: 50% -80px;
+  animation: porta-placa 1100ms var(--ease-out);
+}
+
+@keyframes porta-placa {
+  0% { transform: rotate(9deg); }
+  40% { transform: rotate(-8deg); }
+  70% { transform: rotate(0deg); }
+}
+
+.porta-fechada h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-family: var(--rm-letra);
+  font-size: clamp(2.75rem, 7.6vw, 6.5rem);
+  font-weight: 900;
+  font-stretch: 70%;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.porta-fechada p:not(.porta-fechada__placa) { margin: 20px 0 28px; max-width: 46ch; font-family: var(--rm-letra); font-size: 1.25rem; line-height: 1.4; }
+
+.porta-fechada__cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--rm-sun);
+  color: var(--rm-ink);
+  font-family: var(--rm-letra);
+  font-size: 1.1875rem;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.porta-fechada__cta:hover { background: #fff; }
+.porta-fechada :focus-visible { outline: 3px solid var(--rm-sun); outline-offset: 4px; }

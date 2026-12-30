@@ -1,0 +1,14 @@
+.mostra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; margin-bottom: clamp(64px, 9vw, 120px); padding: 0; list-style: none; }
+
+.mostra__cena { position: relative; display: grid; justify-items: center; height: 600px; margin-bottom: 24px; padding-top: 52px; overflow: hidden; border-radius: 28px; }
+.mostra__cena > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mostra__cena .fone { --escala: 0.78; }
+.mostra > li > p { max-width: 42ch; margin: 8px 0 18px; color: var(--rm-muted); }
+.mostra > li > h2 { font-size: 1.75rem; }
+.mostra__acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 760px) {
+  .mostra { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .mostra__cena { height: 520px; padding-top: 36px; }
+  .mostra__cena .fone { --escala: 0.68; }
+}

@@ -1,0 +1,59 @@
+.bg-subcontrols {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.bg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bg-color-input {
+  flex: 0 0 auto;
+}
+
+.bg-swatch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bg-gradient-swatch {
+  width: 56px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid var(--adm-border);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.bg-gradient-swatch.is-selected {
+  border-color: var(--adm-text);
+  box-shadow: 0 0 0 2px var(--adm-bg), 0 0 0 4px var(--adm-accent);
+}
+
+.bg-gradient-swatch:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.choice-chip--icon {
+  min-width: 40px;
+  text-align: center;
+  font-size: 1rem;
+  padding: 6px 10px;
+}
+
+.bg-animado-amostra {
+  display: block;
+  height: 66px;
+  background:
+    radial-gradient(circle at 25% 30%, #3fa58c, transparent 55%),
+    radial-gradient(circle at 80% 70%, #7b5bd6, transparent 55%),
+    #0f1b33;
+}

@@ -1,0 +1,27 @@
+/*
+ * Ramo — Perfil: formas de avatar e moldura.
+ * As classes vêm de themeClassName(). O banner fica em components/Banner.
+ */
+
+.avatar-quadrado .profile-header__avatar {
+  border-radius: calc(var(--avatar) * 0.19);
+}
+
+/* Eco da forma-folha dos botões. */
+.avatar-folha .profile-header__avatar {
+  border-radius: 36% 10% 36% 10%;
+}
+
+/* Porta em arco. */
+.avatar-arco .profile-header__avatar {
+  height: calc(var(--avatar) * 1.18);
+  border-radius: calc(var(--avatar) / 2) calc(var(--avatar) / 2) calc(var(--avatar) * 0.15) calc(var(--avatar) * 0.15);
+}
+
+/* Anel de 3px no acento, afastado 3px (o vão usa a cor do fundo da página). */
+.avatar-moldura .profile-header__avatar {
+  border: none;
+  box-shadow:
+    0 0 0 3px var(--color-bg),
+    0 0 0 6px var(--color-accent);
+}

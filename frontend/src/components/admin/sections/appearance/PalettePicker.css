@@ -1,0 +1,17 @@
+.paleta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 66px;
+  padding: 0 12px;
+}
+
+.paleta span {
+  width: 26px;
+  height: 26px;
+  margin-left: -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgb(127 127 127 / 0.35);
+}
+
+.paleta span:first-child { width: 34px; height: 34px; margin-left: 0; }

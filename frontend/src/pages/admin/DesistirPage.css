@@ -1,0 +1,31 @@
+.desistir { max-width: 760px; }
+.desistir a.adm-btn, .festa a.adm-btn, .plano a.adm-btn { text-decoration: none; }
+.desistir__oferta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; padding: clamp(22px, 4vw, 36px); border-radius: 28px; background: #ffc933; color: #141a3a; }
+.desistir__oferta > div { flex: 1 1 300px; }
+.desistir__oferta h2 { margin: 0; font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+.desistir__oferta p { margin: 12px 0 0; max-width: 52ch; }
+.desistir__oferta .desistir__selo { flex: none; margin: 0; padding: 20px 24px 18px; border-radius: 50% 0 50% 0; background: #ff5a3c; font-weight: 800; text-align: center; transform: rotate(-5deg); animation: desistir-chega 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+.desistir__selo b { display: block; font-size: 4rem; letter-spacing: -0.04em; line-height: 0.95; }
+.desistir__ficar { width: 100%; min-height: 60px; margin-top: 20px; background: #2340e0; color: #ffffff; font-size: 1.1875rem; font-weight: 800; border-radius: 16px; }
+.desistir__ficar:hover:not(:disabled) { filter: brightness(1.12); }
+.desistir__oferta .desistir__regra { margin-top: 10px; font-size: 0.9375rem; }
+.desistir__oferta :focus-visible { outline-color: #141a3a; }
+.desistir__tabela { width: 100%; margin: 12px 0 16px; border-collapse: collapse; text-align: left; }
+.desistir__tabela :is(th, td) { padding: 11px 12px 11px 0; border-top: 1.5px solid var(--adm-border); font-weight: 400; vertical-align: top; }
+.desistir__tabela thead th { border-top: 0; font-weight: 700; }
+.desistir__tabela td:nth-child(2) { font-weight: 700; }
+.desistir__tabela td:nth-child(3) { color: var(--adm-text-muted); }
+.desistir__sair { display: grid; gap: 14px; justify-items: start; padding-inline: 4px; }
+.desistir__sair p { margin: 0; max-width: 62ch; }
+.desistir__continuar { min-height: 56px; padding-inline: 28px; font-size: 1.125rem; font-weight: 800; }
+.desistir__fim p { max-width: 58ch; margin: 14px 0 0; }
+.desistir__fim h1 { outline: none; }
+.desistir__fim .plano__botoes { margin-top: 22px; }
+.desistir .plano__botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@keyframes desistir-chega { from { opacity: 0; transform: rotate(-40deg) scale(0.4); } }
+@media (prefers-reduced-motion: reduce) { .desistir__oferta .desistir__selo { animation: none; } }
+@media (max-width: 480px) { .desistir .plano__botoes .adm-btn { width: 100%; } }
+
+/* Sair fica em segundo plano, mas legível: contorno com contraste de 3:1. */
+.desistir__sair .adm-btn--secondary { border-color: var(--adm-campo); }

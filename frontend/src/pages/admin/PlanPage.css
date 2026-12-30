@@ -1,0 +1,48 @@
+.plano { max-width: 960px; }
+.plano__cancelar { margin: 12px 0 0 -8px; }
+.plano__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.plano .ciclo { background: var(--adm-surface-sunken); color: var(--adm-text); border: 1.5px solid var(--adm-border); }
+.plano .ciclo label.is-on { background: var(--adm-text); color: var(--adm-surface); }
+.plano__opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin: 16px 0; }
+.plano__opcoes .cartaz { grid-area: auto; }
+.plano__opcoes .cartaz--pro { color: #141a3a; }
+.plano__opcoes .cartaz h3 { margin: 0; font-size: 2.75rem; line-height: 0.9; text-transform: uppercase; }
+.plano__opcoes .cartaz--pro .cartaz__preco { margin-top: 20px; }
+.plano__opcoes .cartaz .cartaz__preco strong { font-size: 7.5rem; }
+.plano__opcoes .cartaz .cartaz__moeda { font-size: 1.25rem; }
+.plano__opcoes .cartaz .cartaz__resto { font-size: 1.125rem; }
+.plano__opcoes .cartaz .cartaz__resto b { font-size: 3rem; }
+.plano__opcoes .cartaz .cartaz__conta { margin: 18px 0 0; font-size: 1rem; }
+.plano__opcoes .cartaz__conta span { display: block; }
+.plano__opcoes .cartaz ul { columns: 1; font-size: 1rem; }
+.plano__opcoes .cartaz li { padding-block: 8px; }
+.plano__assinar { align-self: stretch; min-height: 56px; margin-top: 24px; background: #141a3a; color: #fff; font-size: 1.125rem; font-weight: 800; }
+.cartaz--negocios .plano__assinar { background: #fff; color: #141a3a; }
+.plano__assinar:hover:not(:disabled) { filter: brightness(1.25); }
+.plano__opcoes .cartaz :focus-visible { outline-color: currentColor; }
+.cartaz--negocios .plano__assinar:hover:not(:disabled) { filter: brightness(0.92); }
+.plano__preco { margin: 0; }
+.plano__preco strong { font-family: var(--rm-letra); font-size: 4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 0.9; }
+.plano__botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.plano__checkout { max-width: 620px; gap: 16px; }
+
+.plano__pagamentos { list-style: none; margin: 12px 0 0; padding: 0; }
+.plano__pagamentos li { display: grid; grid-template-columns: 1fr 1.4fr 1fr 1fr; gap: 12px; padding: 12px 0; border-top: 1.5px solid var(--adm-border); }
+
+.plano__espera { padding: 18px 20px; border-radius: var(--adm-raio); background: #ffc933; color: #141a3a; }
+.plano__espera p { margin: 0; }
+.plano__espera .adm-btn { margin-top: 12px; color: inherit; border-color: currentColor; }
+.plano__espera--aprovado { background: #0b7a47; color: #ffffff; }
+
+@media (max-width: 560px) {
+  .plano__pagamentos li { grid-template-columns: 1fr 1fr; }
+}
+
+/* No painel os cartazes seguem os cantos e a cor de ação do resto da tela. */
+.plano .ciclo { border-radius: 14px; }
+.plano .ciclo label { border-radius: 10px; }
+.plano__opcoes .cartaz { border-radius: var(--adm-raio-cartao); }
+.plano__opcoes .cartaz h3 { font-size: 1.75rem; letter-spacing: -0.02em; text-transform: none; }
+.plano__opcoes .cartaz .cartaz__preco strong { font-size: 5rem; line-height: 0.85; letter-spacing: -0.04em; }
+.plano__opcoes .cartaz .cartaz__resto b { font-size: 2rem; }
+.plano__assinar { border-radius: 14px; }

@@ -1,0 +1,21 @@
+/* Cores fixas, como a barra do pedido: precisa se ler em qualquer tema. */
+.como-chegar {
+  width: min(100% - 24px, 400px);
+  margin: auto auto max(12px, env(safe-area-inset-bottom));
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #11162f;
+  font-family: var(--font-body);
+}
+.como-chegar::backdrop { background: rgb(8 11 28 / 0.55); }
+.como-chegar__corpo { display: grid; gap: 10px; padding: 24px 20px 14px; text-align: center; }
+.como-chegar h2 { margin: 0; font: 700 1.25rem/1.2 var(--font-body); }
+.como-chegar p { margin: 0 0 6px; font-size: 0.9375rem; line-height: 1.4; color: #4a5070; }
+.como-chegar a,
+.como-chegar button { display: grid; place-items: center; min-height: 52px; border: 0; border-radius: 14px; font: 600 1.0625rem/1 var(--font-body); cursor: pointer; }
+.como-chegar a { background: #11162f; color: #ffffff; text-decoration: none; }
+.como-chegar button { min-height: 44px; background: none; color: #4a5070; }
+.como-chegar :focus-visible { outline: 3px solid #4a63ff; outline-offset: 2px; }
+@media (min-width: 640px) { .como-chegar { margin: auto; } }

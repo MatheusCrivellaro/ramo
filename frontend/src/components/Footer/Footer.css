@@ -1,0 +1,41 @@
+.ramo-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  text-align: center;
+}
+
+.ramo-footer__selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #141a3a;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border: 1px solid rgb(20 26 58 / 0.14);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.ramo-footer__selo:hover {
+  transform: translateY(-2px);
+}
+
+.ramo-footer__selo .logo {
+  font-size: 1.1875rem;
+}
+
+.ramo-footer__demo {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.ramo-footer__legal { display: flex; gap: var(--space-2); margin: 0; font-size: 0.875rem; }
+.ramo-footer__legal a { padding: 12px 8px; color: var(--color-text); text-underline-offset: 3px; }
